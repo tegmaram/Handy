@@ -73,8 +73,10 @@ if (-not $SkipSettings) {
 
     if (Test-Path $StorePath) {
         $backup = "$StorePath.bak"
-        Copy-Item -Force $StorePath $backup
-        Write-Host "Backed up settings to $backup"
+        if (-not (Test-Path $backup)) {
+            Copy-Item -Force $StorePath $backup
+            Write-Host "Backed up settings to $backup"
+        }
         $store = Get-Content $StorePath -Raw | ConvertFrom-Json
     }
     else {
@@ -93,6 +95,7 @@ if (-not $SkipSettings) {
     $values = [ordered]@{
         selected_model          = $selectedModel
         selected_language       = "auto"
+        spoken_languages        = @("de", "en")
         vad_enabled             = $true
         overlay_style           = "minimal"
         audio_feedback          = $true

@@ -43,6 +43,7 @@ before touching it. It sets:
 | --- | --- |
 | `selected_model` | chosen catalog model (default `cohere-transcribe-2.0`) |
 | `selected_language` | `auto` |
+| `spoken_languages` | `de`, `en` (the languages you actually speak) |
 | `vad_enabled` | `true` |
 | `overlay_style` | `minimal` |
 | `audio_feedback` | `true` |
