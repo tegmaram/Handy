@@ -597,11 +597,13 @@ fn default_translate_to_english() -> bool {
 }
 
 fn default_start_hidden() -> bool {
-    false
+    // Handy Minimal: live in the tray quietly and be ready to dictate.
+    true
 }
 
 fn default_autostart_enabled() -> bool {
-    false
+    // Handy Minimal: a dictation tool should already be running when you speak.
+    true
 }
 
 fn default_update_checks_enabled() -> bool {
@@ -627,12 +629,13 @@ fn default_overlay_position() -> OverlayPosition {
 }
 
 fn default_overlay_style() -> OverlayStyle {
-    // Linux hides the overlay by default; other platforms show the live overlay.
-    // Position is independent and only selects top vs. bottom placement.
+    // Handy Minimal: Linux hides the overlay by default; other platforms use the
+    // minimal one-row overlay (waveform while recording, status while working)
+    // instead of the expanded Live panel. Position only selects top vs. bottom.
     #[cfg(target_os = "linux")]
     return OverlayStyle::None;
     #[cfg(not(target_os = "linux"))]
-    return OverlayStyle::Live;
+    return OverlayStyle::Minimal;
 }
 
 fn default_vad_enabled() -> bool {
@@ -691,7 +694,8 @@ fn default_auto_submit() -> bool {
 }
 
 fn default_history_limit() -> usize {
-    5
+    // Handy Minimal: keep a useful dictation history, capped at 25 entries.
+    25
 }
 
 fn default_recording_retention_period() -> RecordingRetentionPeriod {
@@ -1013,7 +1017,8 @@ pub fn get_default_settings() -> AppSettings {
         bindings,
         shortcut_activation: ShortcutActivation::default(),
         hold_threshold_ms: default_hold_threshold_ms(),
-        audio_feedback: false,
+        // Handy Minimal: soft start/stop cue so hands-free dictation feels responsive.
+        audio_feedback: true,
         audio_feedback_volume: default_audio_feedback_volume(),
         sound_theme: default_sound_theme(),
         start_hidden: default_start_hidden(),
@@ -1819,9 +1824,9 @@ mod tests {
 
     #[cfg(not(target_os = "linux"))]
     #[test]
-    fn default_overlay_style_is_live_when_overlay_defaults_on() {
+    fn default_overlay_style_is_minimal_when_overlay_defaults_on() {
         let settings = get_default_settings();
-        assert_eq!(settings.overlay_style, OverlayStyle::Live);
+        assert_eq!(settings.overlay_style, OverlayStyle::Minimal);
     }
 
     #[test]
